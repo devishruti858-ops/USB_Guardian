@@ -50,3 +50,5 @@ Traditional endpoint security tools provide broad protection across files, proce
 
 ---
 
+License
+This project is licensed under the MIT License — see the LICENSE file for details.
