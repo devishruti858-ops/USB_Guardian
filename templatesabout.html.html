@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB Guardian — About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-left">
+            <h1>USB GUARDIAN</h1>
+            <span class="subtitle">Proactive USB Security</span>
+        </div>
+        <div class="header-center">
+            <div class="philosophy-badge">
+                Inspect first. Trust second. Allow last.
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator">
+                <span class="dot active"></span> PROTECTION ACTIVE
+            </div>
+            <div class="offline-badge">OFFLINE MODE</div>
+            <nav class="nav-links">
+                <a href="/">Dashboard</a>
+                <a href="/about" class="active">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container about-container">
+        <div class="card about-card">
+            <h2>About USB Guardian</h2>
+            <p class="lead">
+                <strong>USB Guardian</strong> is an offline-first USB security prototype designed to inspect removable storage devices before they are treated as trusted.
+            </p>
+
+            <hr class="section-divider">
+
+            <h3>Prevention Before the Accident</h3>
+            <p>
+                USB Guardian is built around the idea of making a trust decision before allowing an unknown removable device to become part of the trusted workflow. Traditional endpoint security detects, blocks, or quarantines threats using various mechanisms, but USB Guardian concentrates on one specific security question:
+            </p>
+            <blockquote class="quote-box highlight">
+                "Should this removable device be trusted?"
+            </blockquote>
+
+            <hr class="section-divider">
+
+            <h3>USB Guardian vs Antivirus / Endpoint Security</h3>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>USB Guardian</th>
+                            <th>Antivirus / Endpoint Security</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary Focus</strong></td>
+                            <td>Removable USB devices</td>
+                            <td>Broad endpoint protection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Philosophy</strong></td>
+                            <td>Prevention / trust decision</td>
+                            <td>Threat detection & remediation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Workflow</strong></td>
+                            <td>Detect → Inspect → Assess → Decide</td>
+                            <td>Signatures, heuristics, behavior</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trust Score</strong></td>
+                            <td>Yes (0–100% Trust Index)</td>
+                            <td>Product dependent</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Offline Operation</strong></td>
+                            <td>Yes, 100% local processing</td>
+                            <td>May require cloud intelligence</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Purpose</strong></td>
+                            <td>Additional USB security layer</td>
+                            <td>Broad OS and file security</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note-text">
+                <em>USB Guardian is not intended to replace antivirus or endpoint security. It is designed as an additional USB-focused security layer.</em>
+            </p>
+
+            <hr class="section-divider">
+
+            <h3>Why Offline Architecture?</h3>
+            <p>
+                USB security should not depend entirely on an internet connection or cloud service. The prototype stores all scan history, security events, trust assessments, and local configuration safely inside the local computer using SQLite.
+            </p>
+            <div class="architecture-flow">
+                <div class="arch-box">USB DEVICE</div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-box">LOCAL USB GUARDIAN</div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-box">LOCAL SECURITY CHECKS</div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-box">LOCAL TRUST SCORE</div>
+                <div class="arch-arrow">↓</div>
+                <div class="arch-box success">ALLOW / REVIEW / BLOCK</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>USB Guardian &bull; Offline USB Security &amp; Device Trust UI/UX &bull; Local Processing Only</p>
+    </footer>
+</body>
+</html>

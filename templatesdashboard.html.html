@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB Guardian — Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <h1>USB GUARDIAN</h1>
+            <span class="subtitle">Proactive USB Security</span>
+        </div>
+        <div class="header-center">
+            <div class="philosophy-badge">
+                Inspect first. Trust second. Allow last.
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator">
+                <span class="dot active"></span> PROTECTION ACTIVE
+            </div>
+            <div class="offline-badge">OFFLINE MODE</div>
+            <nav class="nav-links">
+                <a href="/" class="active">Dashboard</a>
+                <a href="/about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Top Stats Overview -->
+        <section class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">DEVICES SCANNED</span>
+                <span class="stat-value" id="stat-scanned">127</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">THREATS BLOCKED</span>
+                <span class="stat-value threat" id="stat-blocked">14</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">TRUSTED DEVICES</span>
+                <span class="stat-value safe" id="stat-trusted">103</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">SECURITY GATEWAYS</span>
+                <span class="stat-value" id="stat-gateways">2 ACTIVE</span>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Scanner & Device Control -->
+            <div class="col-left">
+                <div class="card scanner-card">
+                    <div class="card-header">
+                        <h2>USB Scanner & Inspection</h2>
+                        <span class="simulation-tag">SIMULATION MODE</span>
+                    </div>
+                    
+                    <div id="scanner-state-container" class="scanner-body">
+                        <!-- Idle State -->
+                        <div id="state-idle" class="scan-state-view">
+                            <div class="idle-icon-wrap">💾</div>
+                            <h3>Waiting for USB device</h3>
+                            <p>Connect a removable storage device or click below to simulate USB insertion and inspection.</p>
+                            <button id="btn-insert-usb" class="btn btn-primary">Simulate USB Insertion</button>
+                        </div>
+
+                        <!-- Scanning State -->
+                        <div id="state-scanning" class="scan-state-view" style="display: none;">
+                            <div class="spinner"></div>
+                            <h3>SCANNING USB DEVICE</h3>
+                            <p id="scanning-status-text">Inspecting partition structure & file types...</p>
+                            <div class="progress-bar-container">
+                                <div id="scan-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                            </div>
+                            <span id="scan-percentage">0%</span>
+                        </div>
+
+                        <!-- Result State -->
+                        <div id="state-result" class="scan-state-view" style="display: none;">
+                            <div id="result-badge-container" class="result-badge-banner">
+                                <span id="result-icon">✓</span>
+                                <span id="result-title">TRUSTED</span>
+                            </div>
+
+                            <div class="device-meta-box">
+                                <div class="meta-row">
+                                    <span class="m-label">Detected Device:</span>
+                                    <span class="m-val" id="res-device-name">SanDisk USB Storage</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span class="m-label">Capacity / Type:</span>
+                                    <span class="m-val" id="res-device-cap">32 GB (Removable Storage)</span>
+                                </div>
+                            </div>
+
+                            <div class="trust-index-display">
+                                <div class="trust-gauge">
+                                    <span id="res-trust-score">98%</span>
+                                    <span class="gauge-sub">TRUST INDEX</span>
+                                </div>
+                                <div class="trust-description">
+                                    <p id="res-reason-text">No suspicious indicators were found by current security checks.</p>
+                                    <small>This score represents the result of the security checks currently implemented by USB Guardian.</small>
+                                </div>
+                            </div>
+
+                            <div class="security-findings-table">
+                                <h4>Inspection Breakdown</h4>
+                                <ul>
+                                    <li><span>Partition Structure</span> <strong id="det-part">CLEAN</strong></li>
+                                    <li><span>Suspicious Files</span> <strong id="det-files">NONE DETECTED</strong></li>
+                                    <li><span>Executable Indicators</span> <strong id="det-exec">CLEAN</strong></li>
+                                    <li><span>Autorun Configuration</span> <strong id="det-autorun">SAFE</strong></li>
+                                    <li><span>Security Indicators</span> <strong id="det-ind">NORMAL</strong></li>
+                                </ul>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button id="btn-reset-scan" class="btn btn-secondary">Disconnect / Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scan History Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Scan History</h2>
+                        <span class="db-tag">SQLite Local DB</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Device</th>
+                                    <th>Score</th>
+                                    <th>Result</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Hardware Gateways, Philosophy & Events -->
+            <div class="col-right">
+                <!-- Hardware Gateways -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Hardware Security Gateways</h2>
+                        <span class="simulation-tag">SIMULATION MODE</span>
+                    </div>
+                    <div class="hardware-grid">
+                        <div class="hw-card">
+                            <div class="hw-title">
+                                <strong>Arduino Uno</strong>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <div class="hw-details">
+                                <p><span>Status:</span> ACTIVE</p>
+                                <p><span>Role:</span> Security Monitor</p>
+                                <p><span>Connection:</span> USB / Serial</p>
+                                <p><span>Signal:</span> 2 seconds ago</p>
+                            </div>
+                        </div>
+                        <div class="hw-card">
+                            <div class="hw-title">
+                                <strong>Seeeduino</strong>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <div class="hw-details">
+                                <p><span>Status:</span> ACTIVE</p>
+                                <p><span>Role:</span> Security Gateway</p>
+                                <p><span>Connection:</span> USB / Serial</p>
+                                <p><span>Signal:</span> 1 second ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prevention Philosophy Card -->
+                <div class="card philosophy-card">
+                    <h3>Why USB Guardian?</h3>
+                    <p>Traditional security tools provide broad endpoint protection across processes and operating systems.</p>
+                    <p><strong>USB Guardian</strong> focuses specifically on the USB trust decision:</p>
+                    <div class="flow-mini">
+                        <span>DEVICE</span> → <span>INSPECT</span> → <span>ASSESS</span> → <span>TRUST / BLOCK</span>
+                    </div>
+                    <blockquote class="quote-box">
+                        "USB Guardian is designed around a dedicated removable-device inspection and trust decision before allowing device access."
+                    </blockquote>
+                </div>
+
+                <!-- Security Events Log -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Security Events</h2>
+                    </div>
+                    <ul class="event-list" id="event-list-body">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>USB Guardian &bull; Offline USB Security &amp; Device Trust UI/UX &bull; Local Processing Only</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
